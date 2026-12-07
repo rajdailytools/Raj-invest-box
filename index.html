@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajInvestBox – Investment Calculators &amp; Financial Planning Tools</title>
+    <meta
+      name="description"
+      content="Calculate SIP, SWP, XIRR, CAGR, retirement corpus, and portfolio returns with RajInvestBox. Precision investment calculators by Raj Singh Sengar."
+    />
+    <link rel="canonical" href="https://rajinvestbox.online/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajInvestBox" />
+    <meta property="og:title" content="RajInvestBox – Investment Calculators &amp; Financial Planning Tools" />
+    <meta
+      property="og:description"
+      content="Calculate returns, compare investment options, plan financial goals, and understand your wealth journey with 18 precision online investment calculators."
+    />
+    <meta property="og:url" content="https://rajinvestbox.online/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajInvestBox – Investment Calculators &amp; Financial Planning Tools" />
+    <meta
+      name="twitter:description"
+      content="Invest Smarter. Build Wealth. Plan Your Future with 18 precision investment calculators on RajInvestBox."
+    />
+
+    <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash on load -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rajinvestbox-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- WebSite Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajInvestBox",
+        "alternateName": "RajInvestBox by RajToolBox Network",
+        "url": "https://rajinvestbox.online/",
+        "description": "Invest Smarter. Build Wealth. Plan Your Future. Precision investment calculators and financial planning tools by Raj Singh Sengar.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RajToolBox Network",
+          "founder": {
+            "@type": "Person",
+            "name": "Raj Singh Sengar"
+          }
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://rajinvestbox.online/all-tools?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#F5FAF7] text-[#152D27] dark:bg-[#0B1915] dark:text-[#ECF6F2] antialiased selection:bg-[#087F5B]/20 selection:text-[#087F5B] dark:selection:bg-[#10A37F]/30 dark:selection:text-[#F1D58A]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
