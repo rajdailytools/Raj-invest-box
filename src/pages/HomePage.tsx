@@ -22,6 +22,10 @@ import { HOMEPAGE_FAQS, INVESTMENT_GUIDES } from '../data/guides';
 import { ToolCard } from '../components/ToolCard';
 import { SafeImage } from '../components/SafeImage';
 import { FAQAccordion } from '../components/FAQAccordion';
+import {
+  AdsterraBanner300x250,
+  AdsterraBanner320x50,
+} from '../components/ads/AdsterraBanner';
 import { useSEO } from '../hooks/useSEO';
 import {
   calculateFD,
@@ -733,6 +737,12 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Informational Advertisement Slot between How It Works and Investment Guides */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <AdsterraBanner300x250 visibility="desktop" />
+        <AdsterraBanner320x50 visibility="mobile" />
+      </div>
 
       {/* SECTION 12: EDUCATIONAL INVESTMENT GUIDES */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14" aria-labelledby="guides-heading">

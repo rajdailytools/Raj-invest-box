@@ -2,6 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
 import { INVESTMENT_GUIDES } from '../data/guides';
+import {
+  AdsterraBanner300x250,
+  AdsterraBanner320x50,
+} from '../components/ads/AdsterraBanner';
 import { useSEO } from '../hooks/useSEO';
 
 export function InvestmentGuidesPage() {
@@ -47,34 +51,38 @@ export function InvestmentGuidesPage() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Sticky Table of Contents */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-24 p-5 rounded-2xl bg-white dark:bg-[#142820] border border-[#E0EBE4] dark:border-[#213D32]">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#152D27] dark:text-[#ECF6F2] mb-4">
-            <BookOpen className="w-4 h-4 text-[#087F5B] dark:text-[#F1D58A]" aria-hidden="true" />
-            <span>Guide Index</span>
+        {/* Sticky Table of Contents & Desktop Sidebar Ad */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <div className="p-5 rounded-2xl bg-white dark:bg-[#142820] border border-[#E0EBE4] dark:border-[#213D32]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#152D27] dark:text-[#ECF6F2] mb-4">
+              <BookOpen className="w-4 h-4 text-[#087F5B] dark:text-[#F1D58A]" aria-hidden="true" />
+              <span>Guide Index</span>
+            </div>
+            <nav aria-label="Guide topics" className="space-y-1">
+              {INVESTMENT_GUIDES.map((guide, index) => (
+                <a
+                  key={guide.id}
+                  href={`#${guide.id}`}
+                  className="flex items-baseline gap-2.5 px-3 py-2 rounded-lg text-sm text-[#39524A] dark:text-[#B9CFC5] hover:bg-[#F5FAF7] dark:hover:bg-[#0B1915] hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors"
+                >
+                  <span className="font-financial text-xs text-[#71827A]">0{index + 1}</span>
+                  <span>{guide.shortTitle}</span>
+                </a>
+              ))}
+            </nav>
           </div>
-          <nav aria-label="Guide topics" className="space-y-1">
-            {INVESTMENT_GUIDES.map((guide, index) => (
-              <a
-                key={guide.id}
-                href={`#${guide.id}`}
-                className="flex items-baseline gap-2.5 px-3 py-2 rounded-lg text-sm text-[#39524A] dark:text-[#B9CFC5] hover:bg-[#F5FAF7] dark:hover:bg-[#0B1915] hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors"
-              >
-                <span className="font-financial text-xs text-[#71827A]">0{index + 1}</span>
-                <span>{guide.shortTitle}</span>
-              </a>
-            ))}
-          </nav>
+
+          <AdsterraBanner300x250 visibility="desktop" />
         </aside>
 
         {/* Full Articles */}
         <div className="lg:col-span-8 space-y-8">
           {INVESTMENT_GUIDES.map((guide, index) => (
-            <article
-              key={guide.id}
-              id={guide.id}
-              className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#142820] border border-[#E0EBE4] dark:border-[#213D32] space-y-5"
-            >
+            <React.Fragment key={guide.id}>
+              <article
+                id={guide.id}
+                className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#142820] border border-[#E0EBE4] dark:border-[#213D32] space-y-5"
+              >
               <div>
                 <p className="text-xs font-medium text-[#5A6E66] dark:text-[#97AFA5] mb-1.5">
                   Guide 0{index + 1} · {guide.category} · {guide.readTime}
@@ -112,16 +120,21 @@ export function InvestmentGuidesPage() {
                 {guide.practicalExample}
               </div>
 
-              <div className="pt-2">
-                <Link
-                  to={`/tools/${guide.relatedToolSlug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#087F5B] hover:bg-[#06694B] dark:bg-[#10A37F] dark:hover:bg-[#0D8E6E] text-white text-sm font-semibold transition-colors"
-                >
-                  <span>{guide.relatedToolName}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
+                <div className="pt-2">
+                  <Link
+                    to={`/tools/${guide.relatedToolSlug}`}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#087F5B] hover:bg-[#06694B] dark:bg-[#10A37F] dark:hover:bg-[#0D8E6E] text-white text-sm font-semibold transition-colors"
+                  >
+                    <span>{guide.relatedToolName}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+
+              {index === 3 && (
+                <AdsterraBanner320x50 visibility="all" className="py-2" />
+              )}
+            </React.Fragment>
           ))}
         </div>
       </div>

@@ -5,6 +5,10 @@ import { getToolBySlug, ToolSlug } from '../data/tools';
 import { ToolIcon } from '../components/ToolIcon';
 import { ToolCard } from '../components/ToolCard';
 import { FAQAccordion } from '../components/FAQAccordion';
+import {
+  AdsterraBanner300x250,
+  AdsterraBanner320x50,
+} from '../components/ads/AdsterraBanner';
 import { useSEO } from '../hooks/useSEO';
 import {
   LumpsumCalculator,
@@ -239,8 +243,13 @@ export function ToolPage({ slug }: ToolPageProps) {
               {tool.howItWorks}
             </p>
           </div>
+
+          <AdsterraBanner300x250 visibility="desktop" className="pt-2" />
         </div>
       </section>
+
+      {/* Mobile & Tablet Informational Banner between Methodology and FAQs */}
+      <AdsterraBanner320x50 visibility="mobile" className="mb-12" />
 
       {/* Tool-Specific FAQs */}
       <section className="mb-14 max-w-4xl">
