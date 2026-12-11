@@ -14,7 +14,7 @@ export function ContactPage() {
   useSEO({
     title: 'Contact RajInvestBox | Feedback & Inquiries',
     description:
-      'Get in touch with RajInvestBox and founder Raj Singh Sengar regarding calculator suggestions, formula feedback, or RajToolBox Network inquiries.',
+      'Get in touch with RajInvestBox.online and founder Raj Singh Sengar regarding calculator suggestions, formula feedback, or RajInvestBox Finance inquiries.',
     path: '/contact',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -79,7 +79,7 @@ export function ContactPage() {
 
       <header className="space-y-2 max-w-2xl">
         <p className="text-xs font-semibold text-[#087F5B] dark:text-[#F1D58A]">
-          RajInvestBox · RajToolBox Network
+          RajInvestBox Finance · RajInvestBox.online
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#152D27] dark:text-[#ECF6F2]">
           Contact Us
@@ -227,8 +227,8 @@ export function ContactPage() {
               Raj Singh Sengar
             </p>
             <p>
-              <span className="block text-xs font-semibold text-[#152D27] dark:text-[#ECF6F2]">Parent Network</span>
-              RajToolBox Network
+              <span className="block text-xs font-semibold text-[#152D27] dark:text-[#ECF6F2]">Finance Division</span>
+              RajInvestBox Finance
             </p>
           </div>
           <div className="pt-4 border-t border-[#E0EBE4] dark:border-[#213D32] text-xs text-[#5A6E66] dark:text-[#97AFA5] leading-relaxed">

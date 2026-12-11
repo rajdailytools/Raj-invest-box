@@ -10,6 +10,10 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { DisclaimerPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { FinanceHubPage } from './pages/finance/FinanceHubPage';
+import { FinanceToolPage } from './pages/finance/FinanceToolPage';
+import { FinanceGuidesHubPage } from './pages/finance/FinanceGuidesHubPage';
+import { FinanceArticlePage } from './pages/finance/FinanceArticlePage';
 
 export default function App() {
   return (
@@ -81,6 +85,99 @@ export default function App() {
             <Route
               path="/tools/investment-goal-calculator"
               element={<ToolPage slug="investment-goal-calculator" />}
+            />
+
+            {/* Finance & USD to MXN Currency Tools Hubs */}
+            <Route path="/finance" element={<FinanceHubPage mode="finance" />} />
+            <Route path="/finance/currency-tools" element={<FinanceHubPage mode="currency-tools" />} />
+            <Route path="/finance/guides" element={<FinanceGuidesHubPage />} />
+
+            {/* Exact 15 USD to MXN Currency Tools */}
+            <Route
+              path="/finance/usd-to-mxn-converter"
+              element={<FinanceToolPage slug="usd-to-mxn-converter" />}
+            />
+            <Route
+              path="/finance/mxn-to-usd-converter"
+              element={<FinanceToolPage slug="mxn-to-usd-converter" />}
+            />
+            <Route
+              path="/finance/precio-del-dolar-hoy"
+              element={<FinanceToolPage slug="precio-del-dolar-hoy" />}
+            />
+            <Route
+              path="/finance/dollar-exchange-fee-calculator"
+              element={<FinanceToolPage slug="dollar-exchange-fee-calculator" />}
+            />
+            <Route
+              path="/finance/usd-mxn-profit-calculator"
+              element={<FinanceToolPage slug="usd-mxn-profit-calculator" />}
+            />
+            <Route
+              path="/finance/usd-mxn-percentage-change"
+              element={<FinanceToolPage slug="usd-mxn-percentage-change" />}
+            />
+            <Route
+              path="/finance/money-transfer-calculator"
+              element={<FinanceToolPage slug="money-transfer-calculator" />}
+            />
+            <Route
+              path="/finance/bank-exchange-rate-comparison"
+              element={<FinanceToolPage slug="bank-exchange-rate-comparison" />}
+            />
+            <Route
+              path="/finance/usd-mxn-historical-rate"
+              element={<FinanceToolPage slug="usd-mxn-historical-rate" />}
+            />
+            <Route
+              path="/finance/multi-currency-converter"
+              element={<FinanceToolPage slug="multi-currency-converter" />}
+            />
+            <Route
+              path="/finance/usd-mxn-rate-comparison"
+              element={<FinanceToolPage slug="usd-mxn-rate-comparison" />}
+            />
+            <Route
+              path="/finance/mexican-peso-converter"
+              element={<FinanceToolPage slug="mexican-peso-converter" />}
+            />
+            <Route
+              path="/finance/currency-exchange-calculator"
+              element={<FinanceToolPage slug="currency-exchange-calculator" />}
+            />
+            <Route
+              path="/finance/usd-mxn-conversion-table"
+              element={<FinanceToolPage slug="usd-mxn-conversion-table" />}
+            />
+            <Route
+              path="/finance/dollar-rate-difference-calculator"
+              element={<FinanceToolPage slug="dollar-rate-difference-calculator" />}
+            />
+
+            {/* Exact 6 Supporting USD/MXN Spanish Guides */}
+            <Route
+              path="/finance/guides/precio-del-dolar-hoy-en-mexico-como-consultarlo"
+              element={<FinanceArticlePage slug="precio-del-dolar-hoy-en-mexico-como-consultarlo" />}
+            />
+            <Route
+              path="/finance/guides/como-convertir-dolares-a-pesos-mexicanos"
+              element={<FinanceArticlePage slug="como-convertir-dolares-a-pesos-mexicanos" />}
+            />
+            <Route
+              path="/finance/guides/que-es-el-tipo-de-cambio-usd-mxn"
+              element={<FinanceArticlePage slug="que-es-el-tipo-de-cambio-usd-mxn" />}
+            />
+            <Route
+              path="/finance/guides/como-calcular-comisiones-al-cambiar-dolares"
+              element={<FinanceArticlePage slug="como-calcular-comisiones-al-cambiar-dolares" />}
+            />
+            <Route
+              path="/finance/guides/diferencia-entre-tipo-de-cambio-de-compra-y-venta"
+              element={<FinanceArticlePage slug="diferencia-entre-tipo-de-cambio-de-compra-y-venta" />}
+            />
+            <Route
+              path="/finance/guides/como-enviar-dinero-de-estados-unidos-a-mexico"
+              element={<FinanceArticlePage slug="como-enviar-dinero-de-estados-unidos-a-mexico" />}
             />
 
             {/* Unknown URLs */}

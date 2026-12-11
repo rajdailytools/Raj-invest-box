@@ -26,7 +26,7 @@ export function Footer() {
             </p>
             <div className="pt-2 text-xs text-[#5A6E66] dark:text-[#97AFA5] space-y-1">
               <p>Founder: <span className="font-semibold text-[#152D27] dark:text-[#ECF6F2]">Raj Singh Sengar</span></p>
-              <p>Parent Brand: <span className="font-semibold text-[#152D27] dark:text-[#ECF6F2]">RajToolBox Network</span></p>
+              <p>Platform: <span className="font-semibold text-[#152D27] dark:text-[#ECF6F2]">RajInvestBox Finance</span></p>
               <p>Domain: <span className="font-financial">rajinvestbox.online</span></p>
             </div>
           </div>
@@ -154,9 +154,53 @@ export function Footer() {
           </div>
         </div>
 
+        {/* USD to MXN Currency Tools Network Row */}
+        <div className="mt-10 pt-8 border-t border-[#E0EBE4] dark:border-[#213D32]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h3 className="text-sm font-semibold text-[#152D27] dark:text-[#ECF6F2]">
+              USD/MXN Currency Tools &amp; Finanzas México
+            </h3>
+            <Link
+              to="/finance/currency-tools"
+              className="text-xs font-semibold text-[#087F5B] dark:text-[#F1D58A] hover:underline"
+            >
+              Ver todas las 15 herramientas USD/MXN →
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-[#5A6E66] dark:text-[#97AFA5]">
+            <Link to="/finance" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              Finanzas Hub
+            </Link>
+            <Link to="/finance/precio-del-dolar-hoy" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              Precio del Dólar Hoy
+            </Link>
+            <Link to="/finance/usd-to-mxn-converter" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              USD a MXN
+            </Link>
+            <Link to="/finance/mxn-to-usd-converter" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              MXN a USD
+            </Link>
+            <Link to="/finance/money-transfer-calculator" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              Envío de Dinero EE. UU. → MX
+            </Link>
+            <Link to="/finance/bank-exchange-rate-comparison" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              Comparador Bancario
+            </Link>
+            <Link to="/finance/usd-mxn-historical-rate" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              Histórico USD/MXN
+            </Link>
+            <Link to="/finance/usd-mxn-conversion-table" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              Tabla USD a MXN (CSV)
+            </Link>
+            <Link to="/finance/guides" className="hover:text-[#087F5B] dark:hover:text-[#F1D58A] transition-colors">
+              6 Guías del Dólar
+            </Link>
+          </div>
+        </div>
+
         {/* Educational Notice */}
-        <div className="mt-10 pt-6 border-t border-[#E0EBE4] dark:border-[#213D32] text-xs leading-relaxed text-[#5A6E66] dark:text-[#97AFA5]">
-          All calculators on RajInvestBox provide hypothetical estimates for educational and financial planning illustration only. Market returns are uncertain and past performance does not guarantee future results. Please review our{' '}
+        <div className="mt-8 pt-6 border-t border-[#E0EBE4] dark:border-[#213D32] text-xs leading-relaxed text-[#5A6E66] dark:text-[#97AFA5]">
+          All calculators on RajInvestBox provide hypothetical estimates for educational and financial planning illustration only. Market returns are uncertain and past performance does not guarantee future results. Exchange rates are informational and may vary by bank or provider. Please review our{' '}
           <Link to="/disclaimer" className="underline text-[#087F5B] dark:text-[#F1D58A]">
             full disclaimer
           </Link>
@@ -171,7 +215,7 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
             <p>Made with ❤️ in India by Raj Singh Sengar.</p>
             <span className="hidden sm:inline text-[#D6A84F]" aria-hidden="true">·</span>
-            <p>Part of RajToolBox Network.</p>
+            <p>RajInvestBox.online</p>
           </div>
         </div>
       </div>

@@ -8,7 +8,7 @@ export function AboutPage() {
   useSEO({
     title: 'About RajInvestBox & Founder Raj Singh Sengar | RajInvestBox',
     description:
-      'Learn about RajInvestBox, founded by Raj Singh Sengar as part of the RajToolBox Network to make transparent investment calculators accessible worldwide.',
+      'Learn about RajInvestBox.online and RajInvestBox Finance, founded by Raj Singh Sengar to make transparent investment and currency calculators accessible worldwide.',
     path: '/about',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -38,7 +38,7 @@ export function AboutPage() {
           Built for Clear, Independent Financial Planning
         </h1>
         <p className="text-base sm:text-lg leading-relaxed text-[#5A6E66] dark:text-[#97AFA5]">
-          RajInvestBox is an online suite of 18 investment calculators and educational planning guides created by <strong className="text-[#152D27] dark:text-[#ECF6F2]">Raj Singh Sengar</strong> as part of the <strong className="text-[#152D27] dark:text-[#ECF6F2]">RajToolBox Network</strong>.
+          RajInvestBox.online is an independent financial planning platform featuring precision investment calculators, USD to MXN currency tools, and educational guides created by <strong className="text-[#152D27] dark:text-[#ECF6F2]">Raj Singh Sengar</strong> under <strong className="text-[#152D27] dark:text-[#ECF6F2]">RajInvestBox Finance</strong>.
         </p>
       </header>
 
@@ -56,10 +56,10 @@ export function AboutPage() {
 
       <section className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#142820] border border-[#E0EBE4] dark:border-[#213D32] space-y-4">
         <h2 className="text-xl font-bold text-[#152D27] dark:text-[#ECF6F2]">
-          About Founder Raj Singh Sengar &amp; RajToolBox Network
+          About Founder Raj Singh Sengar &amp; RajInvestBox Finance
         </h2>
         <p className="text-sm sm:text-[15px] leading-relaxed text-[#5A6E66] dark:text-[#97AFA5]">
-          RajInvestBox is founded and built in India by <strong className="text-[#152D27] dark:text-[#ECF6F2]">Raj Singh Sengar</strong> under the <strong className="text-[#152D27] dark:text-[#ECF6F2]">RajToolBox Network</strong>—a growing family of focused, high-craft web utilities engineered for reliability, speed, and thoughtful user experience.
+          RajInvestBox.online is founded and built in India by <strong className="text-[#152D27] dark:text-[#ECF6F2]">Raj Singh Sengar</strong> under <strong className="text-[#152D27] dark:text-[#ECF6F2]">RajInvestBox Finance</strong>—dedicated exclusively to focused, high-craft investment and currency utilities engineered for reliability, speed, and thoughtful user experience.
         </p>
         <p className="text-sm sm:text-[15px] leading-relaxed text-[#5A6E66] dark:text-[#97AFA5]">
           In the interest of full transparency, RajInvestBox is an educational calculation software platform—not a registered investment advisor, broker-dealer, tax firm, or financial institution. We do not sell financial products, accept commissions, or provide personalized investment recommendations.

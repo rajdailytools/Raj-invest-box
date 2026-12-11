@@ -226,6 +226,6 @@ export const HOMEPAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: 'Does RajInvestBox provide personalized financial or tax advice?',
     answer:
-      'No. RajInvestBox is an educational financial calculation platform built by Raj Singh Sengar under the RajToolBox Network. Please consult a qualified financial advisor or tax professional before making investment decisions.',
+      'No. RajInvestBox (RajInvestBox.online) is an educational financial calculation platform built by Raj Singh Sengar under RajInvestBox Finance. Please consult a qualified financial advisor or tax professional before making investment decisions.',
   },
 ];

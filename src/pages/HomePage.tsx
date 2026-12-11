@@ -139,7 +139,7 @@ export function HomePage() {
             {/* Left Copy Column */}
             <div className="lg:col-span-6 space-y-6">
               <p className="text-xs sm:text-sm font-medium text-[#087F5B] dark:text-[#F1D58A]">
-                RajInvestBox · Part of RajToolBox Network · 18 Precision Tools
+                RajInvestBox Finance · RajInvestBox.online · Precision Investment &amp; Currency Tools
               </p>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#152D27] dark:text-[#ECF6F2]">
@@ -510,6 +510,49 @@ export function HomePage() {
             {savingsTools.map((tool) => (
               <ToolCard key={tool.id} tool={tool} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* USD TO MXN MEXICO CURRENCY TOOLS NETWORK SPOTLIGHT */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14" aria-labelledby="usd-mxn-spotlight-heading">
+        <div className="rounded-2xl border border-[#CBE0D4] dark:border-[#213D32] bg-gradient-to-r from-[#0B2D22] via-[#0F3D2E] to-[#142820] p-6 sm:p-8 lg:p-10 text-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#F1D58A]">
+                New Collection · Finanzas México &amp; EE. UU. (Español)
+              </p>
+              <h2
+                id="usd-mxn-spotlight-heading"
+                className="text-2xl sm:text-3xl font-bold tracking-tight text-white"
+              >
+                USD to MXN Currency Tools &amp; Precio del Dólar Hoy en México
+              </h2>
+              <p className="text-sm sm:text-base text-[#C7DCD3] leading-relaxed max-w-2xl">
+                Access 15 dedicated currency exchange tools powered by live reference exchange rates — including USD/MXN converters, remittance &amp; fee calculators, Mexican bank quote comparison, historical charts, CSV conversion tables, and 6 Spanish guides.
+              </p>
+            </div>
+            <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
+              <Link
+                to="/finance/currency-tools"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D6A84F] hover:bg-[#F1D58A] text-[#152D27] text-sm font-bold transition-colors"
+              >
+                <span>Explore 15 USD/MXN Tools</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/finance/precio-del-dolar-hoy"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
+              >
+                <span>Precio del Dólar Hoy</span>
+              </Link>
+              <Link
+                to="/finance/guides"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-[#F1D58A] text-sm font-semibold transition-colors"
+              >
+                <span>6 Guías USD/MXN</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

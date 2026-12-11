@@ -32,7 +32,7 @@ function LegalShell({
 
       <header className="space-y-2">
         <p className="text-xs font-semibold text-[#087F5B] dark:text-[#F1D58A]">
-          RajInvestBox · RajToolBox Network
+          RajInvestBox Finance · RajInvestBox.online
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#152D27] dark:text-[#ECF6F2]">
           {title}
@@ -106,7 +106,7 @@ export function DisclaimerPage() {
           5. No Personalized Investment Advice
         </h2>
         <p>
-          RajInvestBox, founded by Raj Singh Sengar under the RajToolBox Network, does not provide personalized investment advice, financial planning advisory services, legal counsel, or tax recommendations. Always verify calculations independently and consult a qualified, regulated financial advisor or tax professional in your jurisdiction before making financial decisions.
+          RajInvestBox.online, founded by Raj Singh Sengar under RajInvestBox Finance, does not provide personalized investment advice, financial planning advisory services, legal counsel, or tax recommendations. Always verify calculations independently and consult a qualified, regulated financial advisor or tax professional in your jurisdiction before making financial decisions.
         </p>
       </section>
     </LegalShell>
@@ -186,7 +186,7 @@ export function TermsPage() {
     <LegalShell
       title="Terms and Conditions"
       breadcrumb="Terms & Conditions"
-      subtitle="Usage terms for RajInvestBox, part of the RajToolBox Network."
+      subtitle="Usage terms for RajInvestBox.online and RajInvestBox Finance."
     >
       <section className="space-y-2">
         <h2 className="text-lg font-bold text-[#152D27] dark:text-[#ECF6F2]">
@@ -215,7 +215,7 @@ export function TermsPage() {
           3. No Warranty &amp; Limitation of Liability
         </h2>
         <p>
-          While we carefully verify standard financial formulas and rounding conventions, all calculators and content are provided “as is” without warranties of any kind. Neither RajInvestBox, founder Raj Singh Sengar, nor RajToolBox Network shall be liable for any financial loss, tax consequence, or investment decision resulting from the use of this website.
+          While we carefully verify standard financial formulas and rounding conventions, all calculators and content are provided “as is” without warranties of any kind. Neither RajInvestBox, RajInvestBox Finance, nor founder Raj Singh Sengar shall be liable for any financial loss, tax consequence, or investment decision resulting from the use of this website.
         </p>
       </section>
 
@@ -224,7 +224,7 @@ export function TermsPage() {
           4. Intellectual Property
         </h2>
         <p>
-          The RajInvestBox name, custom SVG logo, interface design, and original educational prose belong to RajInvestBox and the RajToolBox Network.
+          The RajInvestBox name, RajInvestBox.online domain identity, custom SVG logo, interface design, and original educational prose belong exclusively to RajInvestBox and RajInvestBox Finance.
         </p>
       </section>
     </LegalShell>

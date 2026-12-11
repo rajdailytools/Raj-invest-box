@@ -14,16 +14,31 @@ interface SEOConfig {
   title: string;
   description: string;
   path: string;
+  lang?: 'en' | 'es-MX';
   breadcrumbs?: BreadcrumbItem[];
   softwareApp?: {
     name: string;
     description: string;
     category: string;
+    type?: 'SoftwareApplication' | 'WebApplication';
+  };
+  article?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified: string;
+    authorName: string;
   };
   faqs?: FAQSchemaItem[];
 }
 
 const SITE_DOMAIN = 'https://rajinvestbox.online';
+
+function normalizePath(path: string): string {
+  const withLeading = path.startsWith('/') ? path : `/${path}`;
+  if (withLeading === '/') return '/';
+  return withLeading.replace(/\/+$/, '');
+}
 
 function upsertMeta(selector: string, attribute: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector(selector) as HTMLMetaElement | null;
@@ -45,16 +60,33 @@ function upsertCanonical(href: string) {
   link.setAttribute('href', href);
 }
 
-export function useSEO({ title, description, path, breadcrumbs, softwareApp, faqs }: SEOConfig) {
+export function useSEO({
+  title,
+  description,
+  path,
+  lang = 'en',
+  breadcrumbs,
+  softwareApp,
+  article,
+  faqs,
+}: SEOConfig) {
   useEffect(() => {
-    const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const canonicalUrl = `${SITE_DOMAIN}${cleanPath === '/' ? '/' : cleanPath}`;
+    const cleanPath = normalizePath(path);
+    const canonicalUrl = `${SITE_DOMAIN}${cleanPath}`;
 
+    document.documentElement.lang = lang;
     document.title = title;
     upsertMeta('meta[name="description"]', 'name', 'description', description);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertMeta('meta[property="og:type"]', 'property', 'og:type', article ? 'article' : 'website');
+    upsertMeta(
+      'meta[property="og:locale"]',
+      'property',
+      'og:locale',
+      lang === 'es-MX' ? 'es_MX' : 'en_US'
+    );
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     upsertCanonical(canonicalUrl);
@@ -73,18 +105,19 @@ export function useSEO({ title, description, path, breadcrumbs, softwareApp, faq
           '@type': 'ListItem',
           position: index + 1,
           name: crumb.name,
-          item: `${SITE_DOMAIN}${crumb.path === '/' ? '/' : crumb.path}`,
+          item: `${SITE_DOMAIN}${normalizePath(crumb.path)}`,
         })),
       });
     }
 
     if (softwareApp) {
       graph.push({
-        '@type': 'SoftwareApplication',
+        '@type': softwareApp.type ?? 'SoftwareApplication',
         name: softwareApp.name,
         applicationCategory: 'FinanceApplication',
         applicationSubCategory: softwareApp.category,
         operatingSystem: 'All',
+        inLanguage: lang,
         url: canonicalUrl,
         description: softwareApp.description,
         creator: {
@@ -93,12 +126,37 @@ export function useSEO({ title, description, path, breadcrumbs, softwareApp, faq
         },
         publisher: {
           '@type': 'Organization',
-          name: 'RajToolBox Network',
+          name: 'RajInvestBox',
+          url: SITE_DOMAIN,
         },
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
+        },
+      });
+    }
+
+    if (article) {
+      graph.push({
+        '@type': 'Article',
+        headline: article.headline,
+        description: article.description,
+        inLanguage: lang,
+        datePublished: article.datePublished,
+        dateModified: article.dateModified,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@type': 'Person',
+          name: article.authorName,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'RajInvestBox',
+          url: SITE_DOMAIN,
         },
       });
     }
@@ -132,5 +190,5 @@ export function useSEO({ title, description, path, breadcrumbs, softwareApp, faq
       const node = document.getElementById(scriptId);
       if (node) node.remove();
     };
-  }, [title, description, path, breadcrumbs, softwareApp, faqs]);
+  }, [title, description, path, lang, breadcrumbs, softwareApp, article, faqs]);
 }

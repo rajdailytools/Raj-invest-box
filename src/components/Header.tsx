@@ -4,14 +4,15 @@ import { Menu, Moon, Search, Sun, X, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useTheme } from '../hooks/useTheme';
 import { TOOLS } from '../data/tools';
+import { FINANCE_TOOLS } from '../data/financeTools';
 import { ToolIcon } from './ToolIcon';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'All Tools', to: '/all-tools' },
+  { label: 'USD/MXN Tools', to: '/finance/currency-tools' },
   { label: 'Mutual Funds', to: '/all-tools?category=mutual-funds' },
   { label: 'Stock Tools', to: '/all-tools?category=stock-market' },
-  { label: 'Retirement Planning', to: '/all-tools?category=wealth-planning' },
   { label: 'Investment Guides', to: '/investment-guides' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
@@ -55,19 +56,49 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const allSearchableTools = useMemo(
+    () => [
+      ...TOOLS.map((t) => ({
+        id: t.id,
+        name: t.name,
+        categoryName: t.categoryName,
+        shortDescription: t.shortDescription,
+        path: t.path,
+        iconName: t.iconName,
+      })),
+      ...FINANCE_TOOLS.map((ft) => ({
+        id: `fx-${ft.slug}`,
+        name: ft.titleEs,
+        categoryName: `Divisas USD/MXN · ${ft.badgeEs}`,
+        shortDescription: ft.shortIntro,
+        path: ft.path,
+        iconName: 'Repeat' as const,
+      })),
+    ],
+    []
+  );
+
   const searchResults = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
-    if (!trimmed) return TOOLS.slice(0, 6);
-    return TOOLS.filter(
+    if (!trimmed) {
+      return [
+        ...allSearchableTools.slice(0, 4),
+        ...allSearchableTools.filter((t) => t.id.startsWith('fx-')).slice(0, 4),
+      ];
+    }
+    return allSearchableTools.filter(
       (t) =>
         t.name.toLowerCase().includes(trimmed) ||
         t.categoryName.toLowerCase().includes(trimmed) ||
         t.shortDescription.toLowerCase().includes(trimmed)
     );
-  }, [query]);
+  }, [query, allSearchableTools]);
 
   const isNavItemActive = (to: string) => {
     if (to === '/') return location.pathname === '/';
+    if (to === '/finance/currency-tools') {
+      return location.pathname.startsWith('/finance');
+    }
     if (to.includes('?')) {
       const [path, qs] = to.split('?');
       return location.pathname === path && location.search === `?${qs}`;
@@ -96,7 +127,7 @@ export function Header() {
           {/* Zone 2: Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden xl:flex items-center gap-5 text-[13.5px] font-medium"
+            className="hidden xl:flex items-center gap-4 text-[13.5px] font-medium"
           >
             {NAV_ITEMS.map((item) => {
               const active = isNavItemActive(item.to);
@@ -220,9 +251,27 @@ export function Header() {
 
               <div className="mt-6 pt-5 border-t border-[#E0EBE4] dark:border-[#213D32]">
                 <p className="text-xs font-semibold text-[#5A6E66] dark:text-[#97AFA5] mb-3 px-1">
-                  Quick Legal &amp; Info
+                  USD/MXN &amp; Quick Links
                 </p>
                 <div className="flex flex-col gap-1 text-sm">
+                  <Link
+                    to="/finance/precio-del-dolar-hoy"
+                    className="px-3.5 py-2 rounded-lg text-[#5A6E66] dark:text-[#97AFA5] hover:text-[#087F5B] dark:hover:text-[#F1D58A]"
+                  >
+                    Precio del Dólar Hoy
+                  </Link>
+                  <Link
+                    to="/finance/guides"
+                    className="px-3.5 py-2 rounded-lg text-[#5A6E66] dark:text-[#97AFA5] hover:text-[#087F5B] dark:hover:text-[#F1D58A]"
+                  >
+                    Guías USD/MXN (6)
+                  </Link>
+                  <Link
+                    to="/all-tools?category=wealth-planning"
+                    className="px-3.5 py-2 rounded-lg text-[#5A6E66] dark:text-[#97AFA5] hover:text-[#087F5B] dark:hover:text-[#F1D58A]"
+                  >
+                    Retirement Planning
+                  </Link>
                   <Link
                     to="/disclaimer"
                     className="px-3.5 py-2 rounded-lg text-[#5A6E66] dark:text-[#97AFA5] hover:text-[#087F5B] dark:hover:text-[#F1D58A]"
@@ -246,7 +295,7 @@ export function Header() {
             </div>
 
             <div className="mt-6 pt-4 border-t border-[#E0EBE4] dark:border-[#213D32] text-xs text-[#5A6E66] dark:text-[#97AFA5]">
-              Part of RajToolBox Network · Founded by Raj Singh Sengar
+              RajInvestBox.online · Founded by Raj Singh Sengar
             </div>
           </div>
         </div>
@@ -273,7 +322,7 @@ export function Header() {
                     setSearchOpen(false);
                   }
                 }}
-                placeholder="Search 18 investment calculators (e.g., SIP, XIRR, CAGR, Retirement)..."
+                placeholder="Search 33 tools (SIP, XIRR, USD a MXN, Dólar Hoy, Remesas)..."
                 className="w-full bg-transparent text-sm sm:text-base text-[#152D27] dark:text-[#ECF6F2] placeholder:text-[#71827A] dark:placeholder:text-[#97AFA5] focus:outline-none"
               />
               <button
@@ -289,7 +338,7 @@ export function Header() {
             <div className="max-h-96 overflow-y-auto p-2">
               {searchResults.length === 0 ? (
                 <div className="py-10 text-center text-sm text-[#5A6E66] dark:text-[#97AFA5]">
-                  No calculator matched “{query}”. Try searching for SIP, FD, XIRR, Stock, or Retirement.
+                  No calculator matched “{query}”. Try SIP, XIRR, USD a MXN, Dólar Hoy, or Remesas.
                 </div>
               ) : (
                 <ul className="divide-y divide-[#E0EBE4]/60 dark:divide-[#213D32]/70">
@@ -320,14 +369,23 @@ export function Header() {
             </div>
 
             <div className="px-4 py-2.5 bg-[#F5FAF7] dark:bg-[#0B1915] border-t border-[#E0EBE4] dark:border-[#213D32] flex items-center justify-between text-xs text-[#5A6E66] dark:text-[#97AFA5]">
-              <span>Showing {searchResults.length} of 18 calculators</span>
-              <Link
-                to="/all-tools"
-                onClick={() => setSearchOpen(false)}
-                className="font-medium text-[#087F5B] dark:text-[#F1D58A] hover:underline"
-              >
-                View all 18 tools
-              </Link>
+              <span>Showing {searchResults.length} of {allSearchableTools.length} tools</span>
+              <div className="flex items-center gap-3">
+                <Link
+                  to="/finance/currency-tools"
+                  onClick={() => setSearchOpen(false)}
+                  className="font-medium text-[#087F5B] dark:text-[#F1D58A] hover:underline"
+                >
+                  15 USD/MXN tools
+                </Link>
+                <Link
+                  to="/all-tools"
+                  onClick={() => setSearchOpen(false)}
+                  className="font-medium text-[#087F5B] dark:text-[#F1D58A] hover:underline"
+                >
+                  18 investment tools
+                </Link>
+              </div>
             </div>
           </div>
         </div>
